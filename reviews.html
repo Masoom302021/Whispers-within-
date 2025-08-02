@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Masoom Sharma - Reviews</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+      <div class="logo">WHISPERS WITHIN</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#">Blogs</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+      </ul>
+    </nav>
+<header>
+  <h1>Reviews & Feedback</h1>
+</header>
+
+<section class="review-section">
+  <h2>What People Say</h2>
+
+  <!-- Reviews Container -->
+  <div class="reviews" id="review-list"></div>
+
+  <!-- Review Form -->
+  <div class="write-review">
+    <h3>Write a Review</h3>
+    <form id="review-form">
+      <input type="text" id="name" placeholder="Your Name" required />
+      <textarea id="message" placeholder="Your Feedback" rows="4" required></textarea>
+      <select id="rating" required>
+        <option value="">Rating</option>
+        <option value="★★★★★">★★★★★</option>
+        <option value="★★★★☆">★★★★☆</option>
+        <option value="★★★☆☆">★★★☆☆</option>
+        <option value="★★☆☆☆">★★☆☆☆</option>
+        <option value="★☆☆☆☆">★☆☆☆☆</option>
+      </select>
+      <button type="submit">Add Review</button>
+    </form>
+  </div>
+</section>
+ <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-left">
+          <h3>Masoom Sharma </h3>
+          <p>© 2025 All rights reserved.</p>
+        </div>
+
+        <div class="footer-social">
+          <a href="https://github.com/Masoom302021" target="_blank">
+            LinkedIn
+          </a>
+          <a href="https://medium.com/@masoomsharma300" target="_blank">
+            Medium</a
+          >
+          <a href="https://github.com/Masoom302021" target="_blank"> GitHub </a>
+        </div>
+      </div>
+    </footer>
+
+<script>
+  const reviewForm = document.getElementById('review-form');
+  const reviewList = document.getElementById('review-list');
+
+  // Load reviews from localStorage on page load
+  window.onload = () => {
+    const savedReviews = JSON.parse(localStorage.getItem('reviews')) || [];
+    savedReviews.forEach(addReviewToDOM);
+  };
+
+  // Handle form submission
+  reviewForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const name = document.getElementById('name').value.trim();
+    const message = document.getElementById('message').value.trim();
+    const rating = document.getElementById('rating').value;
+
+    if (name && message && rating) {
+      const review = { name, message, rating };
+      addReviewToDOM(review);
+      saveReviewToLocalStorage(review);
+      reviewForm.reset();
+    }
+  });
+
+  // Add a review card to the DOM
+  function addReviewToDOM({ name, message, rating }) {
+    const card = document.createElement('div');
+    card.className = 'review-card';
+    card.innerHTML = `
+      <p class="review-text">"${message}"</p>
+      <div class="reviewer"><strong>${name}</strong><br>${rating}</div>
+    `;
+    reviewList.prepend(card);
+  }
+
+  // Save review to localStorage
+  function saveReviewToLocalStorage(review) {
+    const reviews = JSON.parse(localStorage.getItem('reviews')) || [];
+    reviews.push(review);
+    localStorage.setItem('reviews', JSON.stringify(reviews));
+  }
+</script>
+</body>
+</html>
